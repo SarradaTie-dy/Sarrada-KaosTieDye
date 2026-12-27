@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,9 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
+          node-version: 22
+      - name: Install dependencies (fix Windows lockfile optional deps on Linux)
+        run: rm -f package-lock.json && npm install --no-audit --no-fund
+      - name: Build website
+        run: npm run build
         env:
           VITE_ORDER_API_URL: ${{ secrets.VITE_ORDER_API_URL }}
       - uses: actions/upload-pages-artifact@v3

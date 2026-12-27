@@ -12,6 +12,7 @@ import {
 } from '../config';
 import { formatRupiah } from '../utils/formatRupiah';
 import { getPoScheduleState } from '../utils/poStatus';
+import { assetUrl } from '../utils/assetUrl';
 import SizeTable from '../components/SizeTable';
 
 const COLOR_HEX_MAP = Object.fromEntries(colorsData.map((c) => [c.nama, c.hex]));
@@ -43,8 +44,9 @@ export default function MotifDetail() {
   }
 
   const displayName = motif.nama_tampil || motif.nama;
-  const activeImageSrc =
-    activePhotoType === 'model' ? motif.foto_model : motif.foto_flat;
+  const activeImageSrc = assetUrl(
+    activePhotoType === 'model' ? motif.foto_model : motif.foto_flat
+  );
   const isOut = motif.status === 'habis' || motif.stok_tersisa === 0;
   const poOpen = getPoScheduleState().isOpen;
   const canOrder = !isOut && poOpen;
@@ -74,7 +76,7 @@ export default function MotifDetail() {
               }`}
             >
               <img
-                src={motif.foto_flat}
+                src={assetUrl(motif.foto_flat)}
                 alt={`${displayName} thumbnail flat`}
                 className="h-full w-full object-cover"
               />
@@ -91,7 +93,7 @@ export default function MotifDetail() {
               }`}
             >
               <img
-                src={motif.foto_model}
+                src={assetUrl(motif.foto_model)}
                 alt={`${displayName} thumbnail model`}
                 className="h-full w-full object-cover object-top"
               />

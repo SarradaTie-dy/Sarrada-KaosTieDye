@@ -16,6 +16,7 @@ import { createEmptySizeMap, useCart } from '../context/CartContext';
 import { formatMotifSizes } from '../utils/buildWhatsAppMessage';
 import { formatRupiah } from '../utils/formatRupiah';
 import { getPoScheduleState } from '../utils/poStatus';
+import { assetUrl } from '../utils/assetUrl';
 import QuotaBar from '../components/QuotaBar';
 
 const COLOR_HEX_MAP = Object.fromEntries(colorsData.map((c) => [c.nama, c.hex]));
@@ -218,7 +219,7 @@ export default function OrderPage() {
             >
               <div className="flex items-center gap-4">
                 <img
-                  src={selectedMotif.foto_flat}
+                  src={assetUrl(selectedMotif.foto_flat)}
                   alt={selectedName}
                   className="h-20 w-16 rounded-xl bg-white object-cover"
                 />
@@ -275,7 +276,7 @@ export default function OrderPage() {
                     >
                       <div className="relative aspect-[4/5] w-full overflow-hidden bg-sarrada-gray">
                         <img
-                          src={motif.foto_flat}
+                          src={assetUrl(motif.foto_flat)}
                           alt={mName}
                           className="h-full w-full object-cover"
                         />

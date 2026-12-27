@@ -2,13 +2,14 @@
 import { Link } from 'react-router-dom';
 // Mengimpor nama brand dan tagline dari config.js
 import { STORE_NAME, STORE_TAGLINE } from '../config';
+import { assetUrl } from '../utils/assetUrl';
 
 // Komponen Hero full-width minimalis ala Nike.id: satu headline, dua tombol (solid dan outline)
 export default function Hero() {
   return (
     <section className="relative w-full overflow-hidden bg-sarrada-black text-white">
       <img
-        src="/images/hero/hero-banner.jpg"
+        src={assetUrl('/images/hero/hero-banner.jpg')}
         alt={`Koleksi ${STORE_NAME}`}
         className="absolute inset-0 h-full w-full object-cover opacity-65"
       />
@@ -17,7 +18,7 @@ export default function Hero() {
         {/* Identitas logo & nama brand ringkas di sudut atas hero */}
         <div className="flex items-center gap-2.5">
           <img
-            src="/images/logo-sarrada.png?v=2"
+            src={assetUrl('/images/logo-sarrada.png?v=3')}
             alt={`Logo ${STORE_NAME}`}
             className="h-9 w-9 rounded-full bg-white p-0.5 object-contain"
           />

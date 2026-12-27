@@ -18,7 +18,7 @@ export default function App() {
   return (
     <AccountProvider>
       <CartProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <div className="flex min-h-screen flex-col bg-white text-[#141414]">
             <Header onOpenSheet={setSheet} />
 

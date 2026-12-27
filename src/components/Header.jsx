@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { STORE_NAME } from '../config';
 import { useAccount } from '../context/AccountContext';
 import { useCart } from '../context/CartContext';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Header({ onOpenSheet }) {
   const { account } = useAccount();
@@ -49,7 +50,7 @@ export default function Header({ onOpenSheet }) {
           className="mr-auto inline-flex min-h-[40px] shrink-0 items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#141414] sm:gap-2"
         >
           <img
-            src="/images/logo-sarrada.png?v=2"
+            src={assetUrl('/images/logo-sarrada.png?v=3')}
             alt={`Logo ${STORE_NAME}`}
             className="h-6 w-6 shrink-0 object-contain sm:h-7 sm:w-7"
           />

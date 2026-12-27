@@ -20,20 +20,21 @@ import { buildWhatsAppUrl, formatMotifSizes } from '../utils/buildWhatsAppMessag
 import { formatRupiah } from '../utils/formatRupiah';
 import { getPoScheduleState } from '../utils/poStatus';
 import { getLocalOrders, submitOrder } from '../services/orderApi';
+import { assetUrl } from '../utils/assetUrl';
 
 const COLOR_HEX_MAP = Object.fromEntries(colorsData.map((c) => [c.nama, c.hex]));
 
 const BANNER_SLIDES = [
   {
-    src: '/images/banner/banner-1.jpg',
+    src: assetUrl('/images/banner/banner-1.jpg'),
     alt: 'Kegiatan HUT Sekolah Persada bersama seluruh siswa',
   },
   {
-    src: '/images/banner/banner-2.jpg',
+    src: assetUrl('/images/banner/banner-2.jpg'),
     alt: 'Kebersamaan siswa Sekolah Persada di acara sekolah',
   },
   {
-    src: '/images/banner/banner-3.jpg',
+    src: assetUrl('/images/banner/banner-3.jpg'),
     alt: 'Kegiatan bersama siswa Sekolah Persada di aula',
   },
 ];
@@ -117,19 +118,19 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
   const activeMotif = motifsData.find((m) => m.id === selectedId) || motifsData[0];
   const activeName = activeMotif.nama_tampil || activeMotif.nama;
   const activeViews = [
-    { label: 'Depan', src: activeMotif.foto_flat, alt: `${activeName} tampak depan`, pos: 'object-center' },
+    { label: 'Depan', src: assetUrl(activeMotif.foto_flat), alt: `${activeName} tampak depan`, pos: 'object-center' },
     {
       label: 'Belakang',
-      src: activeMotif.foto_belakang || activeMotif.foto_flat,
+      src: assetUrl(activeMotif.foto_belakang || activeMotif.foto_flat),
       alt: `${activeName} tampak belakang`,
       pos: 'object-center',
     },
-    { label: 'Model Depan', src: activeMotif.foto_model, alt: `${activeName} dipakai model tampak depan`, pos: 'object-top' },
+    { label: 'Model Depan', src: assetUrl(activeMotif.foto_model), alt: `${activeName} dipakai model tampak depan`, pos: 'object-top' },
     ...(activeMotif.foto_model_belakang
       ? [
           {
             label: 'Model Belakang',
-            src: activeMotif.foto_model_belakang,
+            src: assetUrl(activeMotif.foto_model_belakang),
             alt: `${activeName} dipakai model tampak belakang`,
             pos: 'object-top',
           },
@@ -139,7 +140,7 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
       ? [
           {
             label: 'Detail Bahan',
-            src: activeMotif.foto_detail,
+            src: assetUrl(activeMotif.foto_detail),
             alt: `Detail bahan ${activeName}`,
             pos: 'object-center',
           },
@@ -424,13 +425,13 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
               >
                 <div className="relative aspect-[9/10] w-full overflow-hidden rounded-xl bg-sarrada-gray">
                   <img
-                    src={m.foto_flat}
+                    src={assetUrl(m.foto_flat)}
                     alt={mName}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition-all duration-500 sm:group-hover:scale-105 sm:group-hover:opacity-0"
                   />
                   <img
-                    src={m.foto_model}
+                    src={assetUrl(m.foto_model)}
                     alt={`${mName} dipakai model`}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-500 sm:group-hover:scale-105 sm:group-hover:opacity-100"

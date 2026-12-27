@@ -6,6 +6,7 @@ import { DAFTAR_UKURAN, HARGA_SATUAN } from '../config';
 import { formatRupiah } from '../utils/formatRupiah';
 import { getPoScheduleState } from '../utils/poStatus';
 import { createEmptySizeMap, useCart } from '../context/CartContext';
+import { assetUrl } from '../utils/assetUrl';
 import colorsData from '../data/colors.json';
 
 const COLOR_HEX_MAP = Object.fromEntries(colorsData.map((c) => [c.nama, c.hex]));
@@ -103,7 +104,7 @@ export default function MotifCard({ motif }) {
           className="block h-full w-full"
         >
           <img
-            src={motif.foto_flat}
+            src={assetUrl(motif.foto_flat)}
             alt={`${displayName} tampilan flat-lay`}
             loading="lazy"
             className={`h-full w-full object-cover object-center transition-opacity duration-300 ${
@@ -112,7 +113,7 @@ export default function MotifCard({ motif }) {
           />
 
           <img
-            src={motif.foto_model}
+            src={assetUrl(motif.foto_model)}
             alt={`${displayName} dipakai model`}
             loading="lazy"
             className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
