@@ -221,6 +221,18 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
       onOpenSheet('akun');
       return;
     }
+    const accountErrs = validateAccountInput(account);
+    const firstAccountErr = Object.values(accountErrs)[0];
+    if (firstAccountErr) {
+      onOpenSheet('akun');
+      setFormState({
+        nama: account.nama || '',
+        hp: account.noHp || '',
+        email: account.email || '',
+      });
+      window.setTimeout(() => setSheetError(firstAccountErr), 0);
+      return;
+    }
     if (!poBuka) {
       setSheetError('Pre-Order sedang ditutup.');
       return;
@@ -265,7 +277,7 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
     setSelectedId(motifId);
     onCloseSheet();
     window.setTimeout(() => {
-      document.getElementById('pilih')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('detail-motif')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 50);
   };
 
@@ -534,6 +546,15 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
               ))}
             </div>
 
+            {!poBuka && (
+              <div
+                role="alert"
+                className="mb-4 rounded-xl border border-sarrada-danger bg-sarrada-danger/5 px-4 py-3 text-sm font-medium text-sarrada-danger"
+              >
+                Pre-Order saat ini sedang ditutup sehingga ukuran belum dapat dipilih.
+              </div>
+            )}
+
             <div className="divide-y divide-sarrada-border border-t border-sarrada-border">
               {DAFTAR_UKURAN.map((sz, i) => {
                 const qty = activeSizes[sz] || 0;
@@ -731,12 +752,14 @@ export default function Home({ mode = 'home', sheet, onOpenSheet, onCloseSheet }
                 />
 
                 <label htmlFor="fe" className="mb-1.5 mt-4 block text-sm text-sarrada-muted">
-                  Email (boleh dikosongkan)
+                  Email <span className="text-sarrada-danger">*Wajib</span>
                 </label>
                 <input
                   id="fe"
                   type="email"
+                  required
                   autoComplete="email"
+                  placeholder="nama@email.com"
                   value={formState.email}
                   onChange={(e) => setFormState((p) => ({ ...p, email: e.target.value }))}
                   className="w-full rounded-[10px] border border-sarrada-border px-3.5 py-3 text-sm focus:border-[#141414] focus:outline-none"

@@ -28,8 +28,8 @@ export const TABEL_UKURAN = [
 
 // Pengaturan status Pre-Order (ubah PO_STATUS ke 'tutup' untuk menonaktifkan pemesanan)
 export const PO_STATUS = 'buka'; // 'buka' | 'tutup'
-export const PO_TANGGAL_BUKA = '10 Desember 2026';
-export const PO_TANGGAL_TUTUP = '20 Desember 2026';
+export const PO_TANGGAL_BUKA = '7 Januari 2027';
+export const PO_TANGGAL_TUTUP = '20 Januari 2027';
 export const PO_ESTIMASI_PENGERJAAN = '7–10 hari kerja';
 
 // Tautan media sosial resmi SARRADA di footer (ganti dengan akun asli)
@@ -40,19 +40,18 @@ export const SOCIAL_LINKS = {
 };
 
 // --- Konstanta baru SARRADA v2 ---
-// Tanggal ISO untuk perhitungan countdown & penutupan PO otomatis
+// Tanggal ISO untuk perhitungan countdown & penutupan PO otomatis (sinkron dengan backend/Code.gs)
 export const PO_TANGGAL_BUKA_ISO = '2026-12-10';
-export const PO_TANGGAL_TUTUP_ISO = '2026-12-25';
+export const PO_TANGGAL_TUTUP_ISO = '2027-01-31';
 
 // Batas total produksi satu periode PO (isi angka, atau null untuk tanpa batas)
 export const KUOTA_TOTAL_PO = null;
 
-// Daftar status pesanan resmi
+// Daftar status pesanan resmi (sinkron dengan dropdown di backend/Code.gs)
 export const ORDER_STATUSES = [
   'Menunggu WA',
-  'Dikonfirmasi',
-  'Lunas',
-  'Selesai & Siap Kirim',
+  'Dalam Proses',
+  'Selesai',
   'Dibatalkan',
 ];
 

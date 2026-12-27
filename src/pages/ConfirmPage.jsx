@@ -235,7 +235,7 @@ export default function ConfirmPage() {
                 htmlFor="confirm-email"
                 className="block text-xs font-bold uppercase tracking-wider text-sarrada-black"
               >
-                Email <span className="font-normal text-sarrada-muted">(Opsional)</span>
+                Email <span className="text-sarrada-danger">*Wajib</span>
               </label>
               <input
                 id="confirm-email"

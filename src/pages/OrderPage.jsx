@@ -60,6 +60,7 @@ export default function OrderPage() {
   // Input data pembeli langsung di panel pesanan (diisi otomatis bila sudah tersimpan di localStorage)
   const [nama, setNama] = useState(account?.nama || '');
   const [noHp, setNoHp] = useState(account?.noHp || '');
+  const [email, setEmail] = useState(account?.email || '');
   const [accountErrors, setAccountErrors] = useState({});
 
   useEffect(() => {
@@ -133,16 +134,12 @@ export default function OrderPage() {
 
   const handleProceedCheckout = () => {
     if (totalPcs === 0 || !poBuka) return;
-    // Jika pengguna sudah mengisi nama atau nomor HP, validasi dan simpan sebelum lanjut
-    if (nama.trim() || noHp.trim()) {
-      const errs = validateAccountInput({
-        nama,
-        noHp,
-        email: account?.email || '',
-      });
+    // Jika pengguna sudah mengisi data diri, validasi dan simpan sebelum lanjut
+    if (nama.trim() || noHp.trim() || email.trim()) {
+      const errs = validateAccountInput({ nama, noHp, email });
       setAccountErrors(errs);
       if (Object.keys(errs).length > 0) return;
-      saveAccount({ nama, noHp, email: account?.email || '' });
+      saveAccount({ nama, noHp, email });
     }
     navigate('/konfirmasi');
   };
@@ -540,6 +537,26 @@ export default function OrderPage() {
                 />
                 {accountErrors.noHp && (
                   <p className="text-xs font-medium text-sarrada-danger">{accountErrors.noHp}</p>
+                )}
+              </div>
+
+              <div className="space-y-1">
+                <label
+                  htmlFor="order-email"
+                  className="block text-xs font-bold uppercase tracking-wider text-sarrada-black"
+                >
+                  Email <span className="text-sarrada-danger">*Wajib</span>
+                </label>
+                <input
+                  id="order-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="nama@email.com"
+                  className="min-h-[44px] w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-sarrada-black focus:border-sarrada-black focus:outline-none"
+                />
+                {accountErrors.email && (
+                  <p className="text-xs font-medium text-sarrada-danger">{accountErrors.email}</p>
                 )}
               </div>
 

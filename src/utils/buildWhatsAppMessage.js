@@ -37,15 +37,19 @@ export function buildWhatsAppMessage({ orderId = '', account, items = [], catata
     return `${idx + 1}. ${item.motifNama}  : ${rincianUkuran} (${item.jumlah} pcs)`;
   });
 
+  const summaryLines = [`Jumlah   : ${totalPcs} pcs`];
+  if (catatan && catatan.trim() !== '') {
+    summaryLines.push(`Catatan  : ${teksCatatan}`);
+  }
+  summaryLines.push(`Harga    : ${formatRupiah(HARGA_SATUAN)} x ${totalPcs} = ${formatRupiah(totalHarga)}`);
+
   return [
     ...headerLines,
     '',
     `Produk   : ${NAMA_PRODUK}`,
     ...motifLines,
     '',
-    `Jumlah   : ${totalPcs} pcs`,
-    `Catatan  : ${teksCatatan}`,
-    `Harga    : ${formatRupiah(HARGA_SATUAN)} x ${totalPcs} = ${formatRupiah(totalHarga)}`,
+    ...summaryLines,
     '',
     'Mohon info ketersediaan dan cara pembayarannya. Terima kasih.',
   ].join('\n');
